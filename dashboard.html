@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Dashboard — Vidhya Nagar Academy</title>
+<meta name="description" content="Log in to your Vidhya Nagar Academy student dashboard: tests, notes, assignments, results and attendance." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="container flex items-center justify-between py-3.5">
+    <a href="index.html" class="flex items-center gap-2.5 no-underline">
+      <span class="logo-badge">VN</span>
+      <span class="display font-semibold text-lg leading-tight" style="color:var(--ink)">Vidhya Nagar<br/><span class="text-xs font-normal tracking-wide" style="color:var(--ink-soft)">ACADEMY</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="notes.html" class="nav-link">Free Notes</a>
+      <a href="dashboard.html" class="nav-link">Student Dashboard</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+    <div class="hidden md:flex items-center gap-3">
+      <button data-theme-toggle class="btn btn-ghost btn-sm"><span data-theme-icon>🌙</span></button>
+    </div>
+    <button data-menu-toggle class="md:hidden btn btn-ghost btn-sm">☰</button>
+  </div>
+  <div data-mobile-menu class="hidden md:hidden border-t px-5 pb-4 flex flex-col gap-1" style="border-color:var(--line)">
+    <a href="index.html" class="nav-link py-2">Home</a>
+    <a href="blog.html" class="nav-link py-2">Blog</a>
+    <a href="notes.html" class="nav-link py-2">Free Notes</a>
+    <a href="dashboard.html" class="nav-link py-2">Student Dashboard</a>
+    <a href="contact.html" class="nav-link py-2">Contact Us</a>
+  </div>
+</header>
+
+<!-- ===================== AUTH SCREEN ===================== -->
+<section id="auth-screen" class="section flex justify-center">
+  <div class="w-full max-w-md">
+    <div class="flex gap-2 mb-6 justify-center">
+      <button class="btn btn-sm auth-tab-btn btn-primary" data-tab="login">Login</button>
+      <button class="btn btn-sm auth-tab-btn btn-outline" data-tab="signup">Sign Up</button>
+      <button class="btn btn-sm auth-tab-btn btn-outline" data-tab="forgot">Forgot Password</button>
+    </div>
+
+    <!-- Login -->
+    <form id="login-form" class="card p-7 space-y-4 auth-tab" data-tab="login">
+      <h2 class="display text-2xl font-semibold text-center mb-1">Welcome back</h2>
+      <p class="text-sm text-center mb-2" style="color:var(--ink-soft)">Log in to view tests, notes and results.</p>
+      <div>
+        <label class="field-label">Email</label>
+        <input type="email" required class="field" id="login-email" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label class="field-label">Password</label>
+        <input type="password" required class="field" id="login-password" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary w-full" type="submit">Log in</button>
+      <p id="login-error" class="text-sm hidden" style="color:#DC2626"></p>
+    </form>
+
+    <!-- Sign up -->
+    <form id="signup-form" class="card p-7 space-y-4 auth-tab hidden" data-tab="signup">
+      <h2 class="display text-2xl font-semibold text-center mb-1">Create your account</h2>
+      <p class="text-sm text-center mb-2" style="color:var(--ink-soft)">Join Vidhya Nagar Academy's student portal.</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="field-label">Full name</label>
+          <input required class="field" id="signup-name" placeholder="Your name" />
+        </div>
+        <div>
+          <label class="field-label">Class</label>
+          <input required class="field" id="signup-class" placeholder="e.g. 10" />
+        </div>
+      </div>
+      <div>
+        <label class="field-label">Email</label>
+        <input type="email" required class="field" id="signup-email" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label class="field-label">Password</label>
+        <input type="password" required minlength="6" class="field" id="signup-password" placeholder="At least 6 characters" />
+      </div>
+      <button class="btn btn-primary w-full" type="submit">Sign up</button>
+      <p id="signup-error" class="text-sm hidden" style="color:#DC2626"></p>
+    </form>
+
+    <!-- Forgot password -->
+    <form id="forgot-form" class="card p-7 space-y-4 auth-tab hidden" data-tab="forgot">
+      <h2 class="display text-2xl font-semibold text-center mb-1">Reset your password</h2>
+      <p class="text-sm text-center mb-2" style="color:var(--ink-soft)">We'll email you a secure reset link.</p>
+      <div>
+        <label class="field-label">Email</label>
+        <input type="email" required class="field" id="forgot-email" placeholder="you@example.com" />
+      </div>
+      <button class="btn btn-primary w-full" type="submit">Send reset link</button>
+      <p id="forgot-error" class="text-sm hidden"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARD APP ===================== -->
+<section id="app-screen" class="hidden">
+  <div class="container py-6 grid lg:grid-cols-[240px_1fr] gap-6">
+
+    <!-- Sidebar -->
+    <aside class="lg:sticky lg:top-20 h-fit">
+      <div class="card p-3 space-y-1">
+        <div class="side-link active" data-panel="dashboard">🏠 Dashboard</div>
+        <div class="side-link" data-panel="tests">📝 Test Series</div>
+        <div class="side-link" data-panel="materials">📚 Study Materials</div>
+        <div class="side-link" data-panel="assignments">📌 Assignments</div>
+        <div class="side-link" data-panel="results">📊 Results</div>
+        <div class="side-link" data-panel="attendance">🗓️ Attendance</div>
+        <div class="side-link" data-panel="announcements">📢 Announcements</div>
+        <div class="side-link" data-panel="profile">👤 Profile</div>
+        <div class="side-link" id="logout-btn" style="color:#DC2626">🚪 Logout</div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main>
+      <!-- Dashboard Home -->
+      <div class="panel" data-panel="dashboard">
+        <h1 class="display text-2xl font-semibold mb-1">Welcome, <span id="welcome-name">Student</span> 👋</h1>
+        <p class="mb-6" style="color:var(--ink-soft)">Here's what's happening in your academy today.</p>
+        <div class="grid sm:grid-cols-3 gap-4 mb-8">
+          <div class="card p-5"><p class="text-xs mb-1" style="color:var(--ink-soft)">Upcoming tests</p><p class="mono text-2xl font-semibold" id="stat-tests" style="color:var(--academy-blue)">–</p></div>
+          <div class="card p-5"><p class="text-xs mb-1" style="color:var(--ink-soft)">Pending assignments</p><p class="mono text-2xl font-semibold" id="stat-assignments" style="color:var(--marigold)">–</p></div>
+          <div class="card p-5"><p class="text-xs mb-1" style="color:var(--ink-soft)">Attendance</p><p class="mono text-2xl font-semibold" id="stat-attendance" style="color:var(--leaf)">–</p></div>
+        </div>
+        <h3 class="font-semibold mb-3">Recent notices</h3>
+        <div id="dash-notices" class="grid sm:grid-cols-2 gap-4"><div class="skeleton h-24"></div></div>
+      </div>
+
+      <!-- Test Series -->
+      <div class="panel hidden" data-panel="tests">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <h1 class="display text-2xl font-semibold">Test Series</h1>
+          <input id="test-search" class="field sm:max-w-xs" placeholder="Search tests…" />
+        </div>
+        <div id="tests-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><div class="skeleton h-56"></div></div>
+      </div>
+
+      <!-- Study Materials (same data as Free Notes, scoped to student's class) -->
+      <div class="panel hidden" data-panel="materials">
+        <h1 class="display text-2xl font-semibold mb-5">Study Materials</h1>
+        <div id="materials-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><div class="skeleton h-40"></div></div>
+      </div>
+
+      <!-- Assignments -->
+      <div class="panel hidden" data-panel="assignments">
+        <h1 class="display text-2xl font-semibold mb-5">Assignments</h1>
+        <div id="assignments-list" class="space-y-3"><div class="skeleton h-16"></div></div>
+      </div>
+
+      <!-- Results -->
+      <div class="panel hidden" data-panel="results">
+        <h1 class="display text-2xl font-semibold mb-5">Results</h1>
+        <div class="card overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead style="background:var(--paper-warm)">
+              <tr class="text-left"><th class="p-3">Test</th><th class="p-3">Subject</th><th class="p-3">Marks</th><th class="p-3">Total</th><th class="p-3">Date</th></tr>
+            </thead>
+            <tbody id="results-body"><tr><td class="p-3" colspan="5">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div class="panel hidden" data-panel="attendance">
+        <h1 class="display text-2xl font-semibold mb-5">Attendance</h1>
+        <div class="card p-6 mb-5">
+          <p class="text-sm mb-2" style="color:var(--ink-soft)">Overall attendance</p>
+          <p class="mono text-3xl font-semibold" id="attendance-percent" style="color:var(--academy-blue)">–%</p>
+        </div>
+        <div id="attendance-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="panel hidden" data-panel="announcements">
+        <h1 class="display text-2xl font-semibold mb-5">Announcements</h1>
+        <div id="announcements-grid" class="grid sm:grid-cols-2 gap-5"><div class="skeleton h-28"></div></div>
+      </div>
+
+      <!-- Profile -->
+      <div class="panel hidden" data-panel="profile">
+        <h1 class="display text-2xl font-semibold mb-5">Profile</h1>
+        <form id="profile-form" class="card p-6 space-y-4 max-w-lg">
+          <div><label class="field-label">Full name</label><input id="profile-name" class="field" /></div>
+          <div><label class="field-label">Class</label><input id="profile-class" class="field" /></div>
+          <div><label class="field-label">Email</label><input id="profile-email" class="field" disabled /></div>
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

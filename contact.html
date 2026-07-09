@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — Vidhya Nagar Academy</title>
+<meta name="description" content="Get in touch with Vidhya Nagar Academy — address, phone, email and enquiry form." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="container flex items-center justify-between py-3.5">
+    <a href="index.html" class="flex items-center gap-2.5 no-underline">
+      <span class="logo-badge">VN</span>
+      <span class="display font-semibold text-lg leading-tight" style="color:var(--ink)">Vidhya Nagar<br/><span class="text-xs font-normal tracking-wide" style="color:var(--ink-soft)">ACADEMY</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="notes.html" class="nav-link">Free Notes</a>
+      <a href="dashboard.html" class="nav-link">Student Dashboard</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+    <div class="hidden md:flex items-center gap-3">
+      <button data-theme-toggle class="btn btn-ghost btn-sm"><span data-theme-icon>🌙</span></button>
+      <a href="dashboard.html" class="btn btn-outline btn-sm">Student Login</a>
+      <a href="dashboard.html#signup" class="btn btn-primary btn-sm">Join Now</a>
+    </div>
+    <button data-menu-toggle class="md:hidden btn btn-ghost btn-sm">☰</button>
+  </div>
+  <div data-mobile-menu class="hidden md:hidden border-t px-5 pb-4 flex flex-col gap-1" style="border-color:var(--line)">
+    <a href="index.html" class="nav-link py-2">Home</a>
+    <a href="blog.html" class="nav-link py-2">Blog</a>
+    <a href="notes.html" class="nav-link py-2">Free Notes</a>
+    <a href="dashboard.html" class="nav-link py-2">Student Dashboard</a>
+    <a href="contact.html" class="nav-link py-2">Contact Us</a>
+  </div>
+</header>
+
+<section class="section pb-6">
+  <div class="container">
+    <span class="eyebrow">We'd love to hear from you</span>
+    <h1 class="display text-4xl font-semibold mb-3">Contact Us</h1>
+    <p class="max-w-xl" style="color:var(--ink-soft)">Questions about admissions, fees or the portal? Send us a message or drop by the academy.</p>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container grid lg:grid-cols-5 gap-10">
+
+    <form id="contact-form" class="card p-7 lg:col-span-3 space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="field-label" for="c-name">Full name</label>
+          <input id="c-name" name="name" required class="field" placeholder="Your name" />
+        </div>
+        <div>
+          <label class="field-label" for="c-phone">Phone</label>
+          <input id="c-phone" name="phone" required class="field" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" required class="field" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label class="field-label" for="c-message">Message</label>
+        <textarea id="c-message" name="message" required rows="5" class="field" placeholder="How can we help?"></textarea>
+      </div>
+      <button type="submit" id="contact-submit" class="btn btn-primary w-full sm:w-auto">Send message</button>
+      <p id="contact-status" class="text-sm hidden"></p>
+    </form>
+
+    <div class="lg:col-span-2 space-y-5">
+      <div class="card p-6">
+        <h3 class="font-semibold mb-3">Reach us directly</h3>
+        <ul class="space-y-3 text-sm" style="color:var(--ink-soft)">
+          <li>📍 123, Shastri Road, Vidhya Nagar, Raipur, Chhattisgarh 492001</li>
+          <li>📞 +91 98765 43210</li>
+          <li>✉️ info@vidhyanagaracademy.edu.in</li>
+          <li>🕘 Mon–Sat, 8:00 AM – 6:00 PM</li>
+        </ul>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="card p-2.5" aria-label="Facebook">📘</a>
+          <a href="#" class="card p-2.5" aria-label="Instagram">📸</a>
+          <a href="#" class="card p-2.5" aria-label="YouTube">▶️</a>
+          <a href="#" class="card p-2.5" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="card overflow-hidden">
+        <iframe
+          title="Vidhya Nagar Academy location"
+          src="https://www.google.com/maps?q=Raipur%2C+Chhattisgarh&output=embed"
+          width="100%" height="230" style="border:0; display:block" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t py-8 text-center text-xs" style="border-color:var(--line); color:var(--ink-soft)">
+  © <span data-year></span> Vidhya Nagar Academy. All rights reserved.
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

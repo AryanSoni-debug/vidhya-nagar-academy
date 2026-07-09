@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vidhya Nagar Academy — Where Every Notice Board Tells a Story</title>
+<meta name="description" content="Vidhya Nagar Academy: classes, test series, study notes and results — a modern student and teacher portal." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<!-- Tailwind (utility layer only — design system lives in style.css) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css" />
+
+<!-- Supabase -->
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav-wrap">
+  <div class="container flex items-center justify-between py-3.5">
+    <a href="index.html" class="flex items-center gap-2.5 no-underline">
+      <span class="logo-badge">VN</span>
+      <span class="display font-semibold text-lg leading-tight" style="color:var(--ink)">Vidhya Nagar<br/><span class="text-xs font-normal tracking-wide" style="color:var(--ink-soft)">ACADEMY</span></span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="notes.html" class="nav-link">Free Notes</a>
+      <a href="dashboard.html" class="nav-link">Student Dashboard</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+
+    <div class="hidden md:flex items-center gap-3">
+      <button data-theme-toggle class="btn btn-ghost btn-sm" aria-label="Toggle dark mode"><span data-theme-icon>🌙</span></button>
+      <a href="dashboard.html" class="btn btn-outline btn-sm">Student Login</a>
+      <a href="dashboard.html#signup" class="btn btn-primary btn-sm">Join Now</a>
+    </div>
+
+    <button data-menu-toggle class="md:hidden btn btn-ghost btn-sm" aria-label="Menu">☰</button>
+  </div>
+
+  <div data-mobile-menu class="hidden md:hidden border-t px-5 pb-4 flex flex-col gap-1" style="border-color:var(--line)">
+    <a href="index.html" class="nav-link py-2">Home</a>
+    <a href="blog.html" class="nav-link py-2">Blog</a>
+    <a href="notes.html" class="nav-link py-2">Free Notes</a>
+    <a href="dashboard.html" class="nav-link py-2">Student Dashboard</a>
+    <a href="contact.html" class="nav-link py-2">Contact Us</a>
+    <div class="flex gap-2 mt-2">
+      <button data-theme-toggle class="btn btn-ghost btn-sm"><span data-theme-icon>🌙</span></button>
+      <a href="dashboard.html" class="btn btn-outline btn-sm flex-1">Login</a>
+      <a href="dashboard.html#signup" class="btn btn-primary btn-sm flex-1">Join Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="section pt-14 md:pt-20 overflow-hidden relative">
+  <div class="container grid md:grid-cols-2 gap-12 items-center">
+    <div class="fade-up">
+      <span class="eyebrow">Admissions open · 2026–27</span>
+      <h1 class="display text-4xl md:text-5xl font-semibold leading-[1.08] mb-5">
+        The notice board where <span class="chalk-underline">Vidhya Nagar</span> learns, tests, and grows.
+      </h1>
+      <p class="text-base md:text-lg mb-8 max-w-lg" style="color:var(--ink-soft)">
+        One portal for every class — live announcements, downloadable notes, mock test series and real-time results, built for students and teachers of Vidhya Nagar Academy.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="dashboard.html#signup" class="btn btn-primary">Join Now</a>
+        <a href="dashboard.html" class="btn btn-outline">Student Login</a>
+      </div>
+      <div class="flex items-center gap-6 mt-9 text-sm" style="color:var(--ink-soft)">
+        <div><span class="mono text-xl font-semibold" style="color:var(--academy-blue)">1,200+</span><br/>Active students</div>
+        <div><span class="mono text-xl font-semibold" style="color:var(--academy-blue)">48</span><br/>Test series</div>
+        <div><span class="mono text-xl font-semibold" style="color:var(--academy-blue)">6</span><br/>Classes covered</div>
+      </div>
+    </div>
+
+    <div class="relative fade-up fade-up-2">
+      <div class="notice float" style="--tilt:-2deg; max-width:340px;">
+        <span class="tag">Pinned</span>
+        <h3 class="display text-lg font-semibold mt-2 mb-1">Half-Yearly Timetable Released</h3>
+        <p class="text-sm" style="color:var(--ink-soft)">Classes 9–12 · Exams begin 18th August. Check Test Series for schedule.</p>
+      </div>
+      <div class="notice mt-6 ml-10" style="--tilt:1deg; max-width:300px;">
+        <span class="tag" style="background:rgba(16,185,129,.14); color:var(--leaf)">Result</span>
+        <h3 class="display text-lg font-semibold mt-2 mb-1">Class 10 Unit Test Results Live</h3>
+        <p class="text-sm" style="color:var(--ink-soft)">Log in to your dashboard to view your marks and rank.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED CLASSES ===================== -->
+<section class="section" style="background:var(--paper-warm)">
+  <div class="container">
+    <span class="eyebrow">Featured</span>
+    <h2 class="display text-3xl font-semibold mb-8">Classes we teach</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Static featured classes; admin can extend via the Test Series / Notes tables -->
+      <div class="card card-hover p-5">
+        <div class="text-3xl mb-3">📐</div>
+        <h3 class="font-semibold mb-1">Foundation (6–8)</h3>
+        <p class="text-sm" style="color:var(--ink-soft)">Building strong basics in Maths, Science and English.</p>
+      </div>
+      <div class="card card-hover p-5">
+        <div class="text-3xl mb-3">🧪</div>
+        <h3 class="font-semibold mb-1">Secondary (9–10)</h3>
+        <p class="text-sm" style="color:var(--ink-soft)">Board-focused teaching with weekly test series.</p>
+      </div>
+      <div class="card card-hover p-5">
+        <div class="text-3xl mb-3">🔬</div>
+        <h3 class="font-semibold mb-1">Senior Secondary (11–12)</h3>
+        <p class="text-sm" style="color:var(--ink-soft)">Science &amp; Commerce streams with doubt-clearing sessions.</p>
+      </div>
+      <div class="card card-hover p-5">
+        <div class="text-3xl mb-3">🎯</div>
+        <h3 class="font-semibold mb-1">Competitive Batch</h3>
+        <p class="text-sm" style="color:var(--ink-soft)">NTSE, Olympiad and entrance-exam preparation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANNOUNCEMENTS ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <span class="eyebrow">Notice board</span>
+        <h2 class="display text-3xl font-semibold">Latest announcements</h2>
+      </div>
+      <a href="dashboard.html#announcements" class="btn btn-outline btn-sm hidden sm:inline-flex">View all</a>
+    </div>
+    <div id="home-announcements" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="skeleton h-32"></div>
+      <div class="skeleton h-32"></div>
+      <div class="skeleton h-32"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BLOG PREVIEW ===================== -->
+<section class="section" style="background:var(--paper-warm)">
+  <div class="container">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <span class="eyebrow">From the blog</span>
+        <h2 class="display text-3xl font-semibold">Latest posts</h2>
+      </div>
+      <a href="blog.html" class="btn btn-outline btn-sm hidden sm:inline-flex">Read the blog</a>
+    </div>
+    <div id="home-blogs" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="skeleton h-64"></div>
+      <div class="skeleton h-64"></div>
+      <div class="skeleton h-64"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Voices</span>
+    <h2 class="display text-3xl font-semibold mb-8">What our students say</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card p-6">
+        <p class="mb-4" style="color:var(--ink-soft)">"The test series section keeps me exam-ready every week. I always know exactly what's coming next."</p>
+        <p class="font-semibold text-sm">Ananya Sharma <span style="color:var(--ink-soft)" class="font-normal">· Class 10</span></p>
+      </div>
+      <div class="card p-6">
+        <p class="mb-4" style="color:var(--ink-soft)">"Free Notes saved me before every unit test — I can search by subject and download in seconds."</p>
+        <p class="font-semibold text-sm">Rohit Verma <span style="color:var(--ink-soft)" class="font-normal">· Class 9</span></p>
+      </div>
+      <div class="card p-6">
+        <p class="mb-4" style="color:var(--ink-soft)">"My dashboard shows attendance, results and assignments in one glance. No more asking teachers separately."</p>
+        <p class="font-semibold text-sm">Priya Patel <span style="color:var(--ink-soft)" class="font-normal">· Class 12</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="border-t" style="border-color:var(--line); background:var(--paper-warm)">
+  <div class="container section grid sm:grid-cols-2 md:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="logo-badge">VN</span>
+        <span class="display font-semibold">Vidhya Nagar Academy</span>
+      </div>
+      <p class="text-sm" style="color:var(--ink-soft)">Nurturing curious minds since 2009 — classes, tests and notes, all in one portal.</p>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-3 text-sm">Quick links</h4>
+      <ul class="space-y-2 text-sm" style="color:var(--ink-soft)">
+        <li><a href="blog.html" class="hover:underline">Blog</a></li>
+        <li><a href="notes.html" class="hover:underline">Free Notes</a></li>
+        <li><a href="dashboard.html" class="hover:underline">Student Dashboard</a></li>
+        <li><a href="contact.html" class="hover:underline">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-3 text-sm">Contact</h4>
+      <ul class="space-y-2 text-sm" style="color:var(--ink-soft)">
+        <li>123, Shastri Road, Vidhya Nagar, Raipur, CG 492001</li>
+        <li>+91 98765 43210</li>
+        <li>info@vidhyanagaracademy.edu.in</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-3 text-sm">Follow us</h4>
+      <div class="flex gap-3">
+        <a href="#" class="card p-2.5" aria-label="Facebook">📘</a>
+        <a href="#" class="card p-2.5" aria-label="Instagram">📸</a>
+        <a href="#" class="card p-2.5" aria-label="YouTube">▶️</a>
+        <a href="#" class="card p-2.5" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t py-5 text-center text-xs" style="border-color:var(--line); color:var(--ink-soft)">
+    © <span data-year></span> Vidhya Nagar Academy. All rights reserved.
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

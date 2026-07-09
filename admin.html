@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel — Vidhya Nagar Academy</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="container flex items-center justify-between py-3.5">
+    <a href="index.html" class="flex items-center gap-2.5 no-underline">
+      <span class="logo-badge">VN</span>
+      <span class="display font-semibold text-lg" style="color:var(--ink)">Admin Panel</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <button data-theme-toggle class="btn btn-ghost btn-sm"><span data-theme-icon>🌙</span></button>
+      <a href="index.html" class="btn btn-outline btn-sm">← Back to site</a>
+    </div>
+  </div>
+</header>
+
+<!-- Admin login -->
+<section id="admin-auth" class="section flex justify-center">
+  <form id="admin-login-form" class="card p-7 space-y-4 w-full max-w-md">
+    <h2 class="display text-2xl font-semibold text-center mb-1">Admin sign in</h2>
+    <p class="text-sm text-center mb-2" style="color:var(--ink-soft)">Restricted to Vidhya Nagar Academy staff accounts.</p>
+    <div><label class="field-label">Email</label><input type="email" required class="field" id="admin-email" /></div>
+    <div><label class="field-label">Password</label><input type="password" required class="field" id="admin-password" /></div>
+    <button class="btn btn-primary w-full" type="submit">Sign in</button>
+    <p id="admin-login-error" class="text-sm hidden" style="color:#DC2626"></p>
+  </form>
+</section>
+
+<!-- Admin app -->
+<section id="admin-app" class="hidden">
+  <div class="container py-6 grid lg:grid-cols-[220px_1fr] gap-6">
+    <aside class="lg:sticky lg:top-20 h-fit">
+      <div class="card p-3 space-y-1">
+        <div class="side-link active" data-tab="students">🎓 Students</div>
+        <div class="side-link" data-tab="teachers">🧑‍🏫 Teachers</div>
+        <div class="side-link" data-tab="blogs">📰 Blogs</div>
+        <div class="side-link" data-tab="notes">📁 Free Notes</div>
+        <div class="side-link" data-tab="tests">📝 Test Series</div>
+        <div class="side-link" data-tab="announcements">📢 Announcements</div>
+        <div class="side-link" data-tab="messages">✉️ Messages</div>
+        <div class="side-link" data-tab="settings">⚙️ Settings</div>
+        <div class="side-link" id="admin-logout" style="color:#DC2626">🚪 Logout</div>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Students -->
+      <div class="admin-tab" data-tab="students">
+        <h1 class="display text-2xl font-semibold mb-5">Manage Students</h1>
+        <input id="student-search" class="field mb-4 max-w-xs" placeholder="Search students…" />
+        <div class="card overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead style="background:var(--paper-warm)"><tr class="text-left"><th class="p-3">Name</th><th class="p-3">Class</th><th class="p-3">Email</th><th class="p-3">Joined</th></tr></thead>
+            <tbody id="students-body"><tr><td class="p-3" colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Teachers -->
+      <div class="admin-tab hidden" data-tab="teachers">
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="display text-2xl font-semibold">Manage Teachers</h1>
+          <button class="btn btn-primary btn-sm" onclick="openTeacherForm()">+ Add Teacher</button>
+        </div>
+        <div id="teacher-form-holder" class="hidden card p-5 mb-5"></div>
+        <div class="card overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead style="background:var(--paper-warm)"><tr class="text-left"><th class="p-3">Name</th><th class="p-3">Subject</th><th class="p-3">Email</th><th class="p-3">Actions</th></tr></thead>
+            <tbody id="teachers-body"><tr><td class="p-3" colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Blogs -->
+      <div class="admin-tab hidden" data-tab="blogs">
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="display text-2xl font-semibold">Manage Blogs</h1>
+          <button class="btn btn-primary btn-sm" onclick="openBlogForm()">+ New Post</button>
+        </div>
+        <div id="blog-form-holder" class="hidden card p-5 mb-5"></div>
+        <div id="admin-blogs-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Notes -->
+      <div class="admin-tab hidden" data-tab="notes">
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="display text-2xl font-semibold">Free Notes</h1>
+          <button class="btn btn-primary btn-sm" onclick="openNoteForm()">+ Upload Note</button>
+        </div>
+        <div id="note-form-holder" class="hidden card p-5 mb-5"></div>
+        <div id="admin-notes-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Test Series -->
+      <div class="admin-tab hidden" data-tab="tests">
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="display text-2xl font-semibold">Test Series</h1>
+          <button class="btn btn-primary btn-sm" onclick="openTestForm()">+ Add Test</button>
+        </div>
+        <div id="test-form-holder" class="hidden card p-5 mb-5"></div>
+        <div id="admin-tests-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="admin-tab hidden" data-tab="announcements">
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="display text-2xl font-semibold">Announcements</h1>
+          <button class="btn btn-primary btn-sm" onclick="openAnnouncementForm()">+ Post Announcement</button>
+        </div>
+        <div id="announcement-form-holder" class="hidden card p-5 mb-5"></div>
+        <div id="admin-announcements-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Messages -->
+      <div class="admin-tab hidden" data-tab="messages">
+        <h1 class="display text-2xl font-semibold mb-5">Contact Messages</h1>
+        <div id="admin-messages-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="admin-tab hidden" data-tab="settings">
+        <h1 class="display text-2xl font-semibold mb-5">Website Settings</h1>
+        <form id="settings-form" class="card p-6 space-y-4 max-w-lg">
+          <div><label class="field-label">Academy name</label><input id="setting-name" class="field" value="Vidhya Nagar Academy" /></div>
+          <div><label class="field-label">Contact email</label><input id="setting-email" class="field" value="info@vidhyanagaracademy.edu.in" /></div>
+          <div><label class="field-label">Phone</label><input id="setting-phone" class="field" value="+91 98765 43210" /></div>
+          <div><label class="field-label">Address</label><textarea id="setting-address" class="field" rows="2">123, Shastri Road, Vidhya Nagar, Raipur, CG 492001</textarea></div>
+          <button class="btn btn-primary" type="submit">Save settings</button>
+          <p class="text-xs" style="color:var(--ink-soft)">Stored in the <code>settings</code> table (key/value) and read by the public site where relevant.</p>
+        </form>
+      </div>
+    </main>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* =========================================================
+   Vidhya Nagar Academy — Design System
+   Palette: Academy Blue #1E3A8A · Sky #3B82F6 · Paper #F8FAFC
+            Ink #0F172A · Marigold #F59E0B · Leaf #10B981
+   Display: Fraunces · Body: Inter · Data: JetBrains Mono
+   Signature element: the "notice board" pinned card, used for
+   announcements, tests and highlights — evoking the physical
+   corkboard outside every Indian school office.
+   ========================================================= */
+
+:root{
+  --academy-blue: #1E3A8A;
+  --academy-blue-dark: #152a63;
+  --sky: #3B82F6;
+  --paper: #F8FAFC;
+  --paper-warm: #F1F5F9;
+  --ink: #0F172A;
+  --ink-soft: #475569;
+  --marigold: #F59E0B;
+  --leaf: #10B981;
+  --line: #E2E8F0;
+  --card-bg: #ffffff;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.15);
+  --radius: 14px;
+  --pin: #DC2626;
+}
+
+[data-theme="dark"]{
+  --paper: #0B1220;
+  --paper-warm: #0F172A;
+  --ink: #E7EDF7;
+  --ink-soft: #A9B6CC;
+  --line: #1E293B;
+  --card-bg: #111C31;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  --academy-blue: #4C6FE0;
+  --academy-blue-dark: #7C9BFF;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background .25s ease, color .25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,.display{
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.mono{ font-family:'JetBrains Mono', monospace; }
+a{ color: inherit; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* ---------- Layout helpers ---------- */
+.container{ max-width: 1180px; margin-inline:auto; padding-inline: 1.25rem; }
+.section{ padding-block: clamp(3rem, 6vw, 5.5rem); }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color: var(--academy-blue); margin-bottom:.75rem;
+}
+.eyebrow::before{ content:""; width:18px; height:2px; background: var(--marigold); display:inline-block; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.75rem 1.4rem; border-radius: 999px; font-weight:600; font-size:.95rem;
+  border:1.5px solid transparent; cursor:pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  text-decoration:none;
+}
+.btn:active{ transform: translateY(1px); }
+.btn-primary{ background: var(--academy-blue); color:#fff; box-shadow: 0 6px 16px -6px rgba(30,58,138,.55); }
+.btn-primary:hover{ background: var(--academy-blue-dark); box-shadow: 0 10px 22px -8px rgba(30,58,138,.6); }
+.btn-outline{ background: transparent; border-color: var(--academy-blue); color: var(--academy-blue); }
+.btn-outline:hover{ background: rgba(59,130,246,.08); }
+.btn-ghost{ background: transparent; color: var(--ink); }
+.btn-marigold{ background: var(--marigold); color:#1a1200; }
+.btn-marigold:hover{ filter:brightness(1.05); }
+.btn-sm{ padding:.45rem .9rem; font-size:.82rem; }
+.btn-danger{ background:#fee2e2; color:#b91c1c; }
+[data-theme="dark"] .btn-danger{ background:#3b1414; color:#fca5a5; }
+
+/* ---------- Cards ---------- */
+.card{
+  background: var(--card-bg); border:1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
+}
+.card-hover:hover{ transform: translateY(-4px); box-shadow: 0 16px 34px -16px rgba(15,23,42,.25); }
+
+/* ---------- Signature: Notice board pinned card ---------- */
+.notice{
+  position:relative; background: var(--card-bg); border:1px solid var(--line);
+  border-radius: 10px; padding:1.25rem 1.25rem 1.1rem;
+  box-shadow: var(--shadow);
+  transform: rotate(var(--tilt, -0.6deg));
+}
+.notice::before{
+  content:""; position:absolute; top:-9px; left:20px; width:16px; height:16px; border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a8a, var(--pin) 60%);
+  box-shadow: 0 3px 4px rgba(0,0,0,.25);
+}
+.notice:nth-child(3n+1){ --tilt: -0.7deg; }
+.notice:nth-child(3n+2){ --tilt: 0.5deg; }
+.notice:nth-child(3n+3){ --tilt: -0.3deg; }
+.notice .tag{
+  display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  padding:.2rem .55rem; border-radius:999px; background: rgba(59,130,246,.12); color: var(--academy-blue);
+}
+
+/* ---------- Nav ---------- */
+.nav-wrap{
+  position: sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--paper) 88%, transparent); border-bottom:1px solid var(--line);
+}
+.nav-link{ font-weight:600; font-size:.94rem; color: var(--ink-soft); padding:.5rem .2rem; position:relative; }
+.nav-link.active, .nav-link:hover{ color: var(--academy-blue); }
+.nav-link.active::after{
+  content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background: var(--marigold); border-radius:2px;
+}
+.logo-badge{
+  width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(160deg, var(--academy-blue), var(--sky)); color:#fff; font-family:'Fraunces',serif; font-weight:700;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp{ from{ opacity:0; transform: translateY(14px);} to{ opacity:1; transform:none; } }
+.fade-up{ animation: fadeUp .6s ease both; }
+.fade-up-1{ animation-delay:.05s; } .fade-up-2{ animation-delay:.15s; } .fade-up-3{ animation-delay:.25s; } .fade-up-4{ animation-delay:.35s; }
+
+@keyframes float{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-8px);} }
+.float{ animation: float 5s ease-in-out infinite; }
+
+.chalk-underline{
+  background-image: linear-gradient(transparent 70%, rgba(245,158,11,.35) 0);
+  background-repeat:no-repeat; background-size: 100% 100%; padding-inline: .1rem;
+}
+
+/* ---------- Forms ---------- */
+.field{
+  width:100%; padding:.7rem .9rem; border-radius:10px; border:1.5px solid var(--line);
+  background: var(--paper-warm); color: var(--ink); font-family:inherit; font-size:.92rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field:focus{ outline:none; border-color: var(--academy-blue); box-shadow: 0 0 0 3px rgba(59,130,246,.18); }
+label.field-label{ font-size:.82rem; font-weight:600; color: var(--ink-soft); display:block; margin-bottom:.35rem; }
+
+/* ---------- Sidebar (dashboard) ---------- */
+.side-link{
+  display:flex; align-items:center; gap:.7rem; padding:.65rem .85rem; border-radius:10px;
+  color: var(--ink-soft); font-weight:600; font-size:.9rem; cursor:pointer; transition: background .15s ease, color .15s ease;
+}
+.side-link:hover{ background: rgba(59,130,246,.08); color: var(--academy-blue); }
+.side-link.active{ background: var(--academy-blue); color:#fff; }
+
+/* ---------- Misc ---------- */
+.divider-dot::before{ content:"•"; margin-inline:.5rem; color: var(--line); }
+::selection{ background: var(--marigold); color:#1a1200; }
+.skeleton{ background: linear-gradient(90deg, var(--paper-warm) 25%, var(--line) 37%, var(--paper-warm) 63%); background-size:400% 100%; animation: shimmer 1.4s ease infinite; border-radius:8px; }
+@keyframes shimmer{ 0%{ background-position:100% 50%;} 100%{ background-position:0 50%;} }
+
+.scrollbar-thin::-webkit-scrollbar{ width:8px; height:8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb{ background: var(--line); border-radius:8px; }
