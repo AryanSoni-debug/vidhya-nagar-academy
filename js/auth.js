@@ -26,14 +26,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const email = document.getElementById("login-email").value.trim();
     const password = document.getElementById("login-password").value;
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
     if (error) {
       errorEl.textContent = friendlyError(error);
       errorEl.classList.remove("hidden");
       return;
     }
+
+    // Fetch user's role
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", data.user.id)
+      .single();
+
+    if (profileError) {
+      errorEl.textContent = "Unable to load your profile.";
+      errorEl.classList.remove("hidden");
+      return;
+    }
+
     showToast("Welcome back!");
-    await checkSession();
+
+    // Redirect based on role
+    if (profile.role === "admin") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "dashboard.html";
+    }
   });
 
   // ---------- Sign up ----------
@@ -114,18 +138,36 @@ document.addEventListener("DOMContentLoaded", () => {
 /** Show the dashboard app if a session exists, otherwise the auth screen. */
 async function checkSession() {
   const { data } = await supabase.auth.getSession();
+
   const authScreen = document.getElementById("auth-screen");
   const appScreen = document.getElementById("app-screen");
+
   if (!authScreen || !appScreen) return;
 
-  if (data.session) {
-    authScreen.classList.add("hidden");
-    appScreen.classList.remove("hidden");
-    if (typeof initDashboard === "function") initDashboard(data.session.user);
-  } else {
+  if (!data.session) {
     authScreen.classList.remove("hidden");
     appScreen.classList.add("hidden");
+    return;
+  }
+
+  // Fetch role
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.session.user.id)
+    .single();
+
+  // If admin, send to admin panel
+  if (profile?.role === "admin") {
+    window.location.href = "admin.html";
+    return;
+  }
+
+  // Otherwise show student dashboard
+  authScreen.classList.add("hidden");
+  appScreen.classList.remove("hidden");
+
+  if (typeof initDashboard === "function") {
+    initDashboard(data.session.user);
   }
 }
-
-supabase.auth.onAuthStateChange(() => checkSession());

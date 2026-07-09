@@ -49,12 +49,13 @@ async function checkAdminSession() {
   }
 
   const { data: profile } = await supabase.from("profiles").select("role, full_name").eq("id", data.session.user.id).single();
-  if (!profile || profile.role !== "admin") {
-    authScreen.classList.remove("hidden");
-    appScreen.classList.add("hidden");
-    document.getElementById("admin-login-error").textContent = "This account does not have admin access.";
-    document.getElementById("admin-login-error").classList.remove("hidden");
-    await supabase.auth.signOut();
+  if (!profile) {
+    window.location.href = "dashboard.html";
+    return;
+  }
+
+  if (profile.role !== "admin") {
+    window.location.href = "dashboard.html";
     return;
   }
 
